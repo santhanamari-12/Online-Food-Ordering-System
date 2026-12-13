@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'foodapp/style.css' %}">
+</head>
+<body>
+
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/menu/">Food Menu</a> |
+        <a href="/cart/">My Cart</a>
+    </nav>
+
+    <h1>Checkout</h1>
+
+    <h2>Order Summary</h2>
+
+    {% for item in cart_items %}
+        <div>
+            <h3>{{ item.name }}</h3>
+            <p>Quantity: {{ item.quantity|default:1 }}</p>
+            <p>Subtotal: ₹{{ item.subtotal|default:item.price }}</p>
+        </div>
+    {% endfor %}
+
+    <h2>Total Amount: ₹{{ total }}</h2>
+
+    <h2>Delivery Details</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            <label>Name:</label><br>
+            <input type="text" name="customer_name" required>
+        </p>
+
+        <p>
+            <label>Phone Number:</label><br>
+            <input type="tel" name="phone" required>
+        </p>
+
+        <p>
+            <label>Delivery Address:</label><br>
+            <textarea name="address" required></textarea>
+        </p>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+</body>
+</html>

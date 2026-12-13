@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'foodapp/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a> |
+    <a href="/menu/">Food Menu</a> |
+    <a href="/cart/">My Cart</a> |
+    <a href="/order-history/">Order History</a>
+</nav>
+
+<h1>My Order History</h1>
+
+{% if orders %}
+    {% for order in orders %}
+        <div>
+            <h3>Customer: {{ order.customer_name }}</h3>
+            <p>Phone: {{ order.phone }}</p>
+            <p>Address: {{ order.address }}</p>
+            <p>Total Amount: ₹{{ order.total_amount }}</p>
+            <p>Order Date: {{ order.order_date }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <h3>No orders found.</h3>
+{% endif %}
+
+</body>
+</html>

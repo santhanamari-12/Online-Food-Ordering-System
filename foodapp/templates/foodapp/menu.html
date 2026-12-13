@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Menu</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'foodapp/style.css' %}">
+</head>
+<body>
+
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/menu/">Food Menu</a> |
+        <a href="/cart/">My Cart</a>
+    </nav>
+    <h1>Our Food Menu</h1>
+<div>
+    <h2>Chicken Biriyani</h2>
+    {% load static %}
+<img src="{% static 'images/chicken.jpeg' %}"
+     alt="Chicken Biriyani"
+     width="250">
+
+    <p>Price: ₹150</p>
+
+    <form method="POST" action="/add-to-cart/">
+        {% csrf_token %}
+        <input type="hidden" name="food_name" value="Chicken Biriyani">
+        <input type="hidden" name="price" value="150">
+
+    <label>Quantity:</label>
+    <input type="number" name="quantity" value="1" min="1">
+        <button type="submit">Add to Cart</button>
+    </form>
+</div>
+
+   <div>
+    <h2>Veg Fried Rice</h2>
+
+    <img src="{% static 'images/rice.jpeg' %}"
+     alt="Veg Fried Rice"
+     width="250">
+    <p>Price: ₹100</p>
+
+    <form method="POST" action="/add-to-cart/">
+        {% csrf_token %}
+        <input type="hidden" name="food_name" value="Veg Fried Rice">
+        <input type="hidden" name="price" value="100">
+        <label>Quantity:</label>
+        <input type="number" name="quantity" value="1" min="1">
+        <button type="submit">Add to Cart</button>
+    </form>
+</div>
+
+</body>
+</html>

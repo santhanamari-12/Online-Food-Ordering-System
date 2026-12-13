@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'foodapp/style.css' %}">
+</head>
+<body>
+
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/menu/">Food Menu</a> |
+        <a href="/cart/">My Cart</a>
+    </nav>
+
+    <h1>Order Placed Successfully!</h1>
+
+    <div>
+        <h2>Thank You, {{ customer_name }}!</h2>
+
+        <p>Your order has been received.</p>
+
+        <h2>Total Amount: ₹{{ total }}</h2>
+
+        <p>We appreciate your order!</p>
+
+        <a href="/menu/">
+            <button type="button">Order More Food</button>
+        </a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'foodapp/style.css' %}">
+
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/menu/">Food Menu</a> |
+        <a href="/cart/">My Cart</a>
+    </nav>
+
+    <h1>My Shopping Cart</h1>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+            <div>
+                <h2>{{ item.name }}</h2>
+                <p>Price: ₹{{ item.price }}</p>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Subtotal: ₹{{ item.subtotal }}</p>
+                   <a href="{% url 'remove_from_cart' forloop.counter0 %}">
+            <button type="button">Remove</button>
+                    </a>
+            </div>
+        {% endfor %}
+
+        <h2>Total Amount: ₹{{ total }}</h2>
+        <a href="{% url 'clear_cart' %}">
+    <button type="button">Clear Cart</button>
+        </a>
+         <a href="{% url 'checkout' %}">
+            <button type="button">Proceed to Checkout</button>
+        </a>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+    
+</body>
+</html>
